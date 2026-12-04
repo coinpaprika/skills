@@ -1,6 +1,6 @@
 # DexPaprika CLI Reference
 
-DEX data from the terminal. 36 chains, 230+ DEXes, 33M+ tokens, 36M+ pools. Free tier, no API key needed to start.
+DEX data from the terminal. 35 chains, 230+ DEXes, 33M+ tokens, 36M+ pools. Free tier, no API key needed to start.
 
 - GitHub: https://github.com/coinpaprika/dexpaprika-cli
 - Install:
