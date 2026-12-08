@@ -189,12 +189,6 @@ GET /tags/{tag_id}?additional_fields=coins     # Tag with coin IDs
 GET /tags/{tag_id}?additional_fields=coins,icos # Tag with coins and ICOs
 ```
 
-### People
-
-```
-GET /people/{person_id}                        # Person details (e.g., charles-hoskinson)
-```
-
 ### Search and tools
 
 ```
