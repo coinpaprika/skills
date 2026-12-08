@@ -138,8 +138,6 @@ tags:
     description: Global market data
   - name: Coins
     description: Coin-related data
-  - name: People
-    description: People related to cryptocurrencies
   - name: Tags
     description: Cryptocurrency tags
   - name: Tickers
@@ -909,61 +907,6 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/coins_ohlcv'
-        '404':
-          description: not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/idNotFoundError'
-        '429':
-          description: too many requests
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/tooManyRequestsError'
-  /people/{person_id}:
-    get:
-      summary: Get person by ID
-      x-mint:
-        metadata:
-          description: "A person in crypto: name, links and the projects and positions linked to them."
-      description: |
-        Returns information about a person with the specified ID, related to the cryptocurrency market. Using this endpoint you can get a description of the person, social media links, number of teams she or he is involved in and the positions in those teams. 
-
-        **Available on the following API plans:**
-        - Free
-        - Starter
-        - Pro
-        - Business
-        - Ultimate
-        - Enterprise
-
-        **Update interval:** Every 1 hour.
-      operationId: getPeopleById
-      parameters:
-        - $ref: '#/components/parameters/person_id'
-      tags:
-        - People
-      security: []
-      x-codeSamples:
-        - lang: cURL
-          label: Free plan
-          source: |
-            curl --request GET \
-            --url 'https://api.coinpaprika.com/v1/people/vitalik-buterin'
-        - lang: cURL
-          label: Paid plans
-          source: |
-            curl --request GET \
-            --url "https://api-pro.coinpaprika.com/v1/people/vitalik-buterin" \
-            --header "Authorization: $COINPAPRIKA_API_KEY"
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/person_by_id'
         '404':
           description: not found
           content:
@@ -3472,13 +3415,6 @@ components:
       schema:
         type: string
         default: 24h
-    person_id:
-      name: person_id
-      in: path
-      required: true
-      schema:
-        type: string
-        example: vitalik-buterin
     additional_fields:
       name: additional_fields
       description: |
