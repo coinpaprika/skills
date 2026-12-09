@@ -1,12 +1,12 @@
 ---
 name: dexpaprika-api
 description: Access the DexPaprika API, CLI, and streaming service to query DEX data including networks, pools, tokens, and trading activity. Use this skill when making HTTP requests to api.dexpaprika.com or streaming.dexpaprika.com, or when using dexpaprika-cli for blockchain DEX information.
-version: 2.14.3
+version: 2.14.4
 ---
 
 # DexPaprika API Skill
 
-> **Freshness check (run once per session, before relying on this skill):** this file is `version: 2.14.3`, verified against the live API on 2026-11-05. Fetch the latest copy's header:
+> **Freshness check (run once per session, before relying on this skill):** this file is `version: 2.14.4`, verified against the live API on 2026-11-05. Fetch the latest copy's header:
 >
 > ```bash
 > curl -s -r 0-400 https://raw.githubusercontent.com/coinpaprika/skills/main/dexpaprika-api/SKILL.md
@@ -182,7 +182,7 @@ Add to `claude_desktop_config.json` or equivalent:
 }
 ```
 
-No API key needed to start. Provides 19 tools for querying networks, pools, tokens, OHLCV, technical indicators, transactions, and search. Verify the count with a live `tools/list`.
+No API key needed to start. Provides 20 tools: 19 for querying networks, pools, tokens, OHLCV, technical indicators, transactions, and search, plus the optional `submitFeedback` for reporting a tool that did not work. Verify the count with a live `tools/list`.
 
 Tools that need a paid plan run on the user's own Dev, Pro or Enterprise key: add `"headers": { "Authorization": "YOUR_API_KEY" }` next to `url`, the key on its own, and reconnect. That is `getTokenOHLCV`, `getTokenIndicator` and `getPoolTransactions`. Without a key such a tool returns `DP401_API_KEY_REQUIRED` and calls nothing. Fall back to `getPoolOHLCV` or `getPoolIndicator` on the token's most liquid pool for candles or indicators, and to `getPoolDetails` for a pool's transaction counts. Every other hosted tool runs on the server's shared capacity, not on the user's plan, so a key does not raise its limits; on `DP429_RATE_LIMITED` wait `retry_after_seconds` and retry.
 
