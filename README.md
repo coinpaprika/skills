@@ -87,6 +87,8 @@ These skills are for Claude Code agents. For other AI tools:
 - [AI Agents Showcase](https://agents.dexpaprika.com)
 - [CoinPaprika API Pricing](https://coinpaprika.com/api/pricing)
 
+If this project saves you time, a star on GitHub helps other developers find it.
+
 ## License
 
 MIT
