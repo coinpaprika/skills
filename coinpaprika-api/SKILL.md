@@ -89,7 +89,7 @@ For CLI command reference, read `references/cli-reference.md`.
 
 ### Option 3: MCP Server (for AI IDEs)
 
-Hosted MCP server for Claude Desktop, Cursor, Windsurf, and any MCP client.
+Hosted MCP server for Claude Desktop, Grok Build (formerly Cursor), Windsurf, and any MCP client.
 
 Add to `claude_desktop_config.json` or equivalent:
 

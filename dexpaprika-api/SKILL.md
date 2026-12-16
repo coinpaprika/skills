@@ -168,7 +168,7 @@ For the full OpenAPI 3.1 specification with all schemas, parameters, and respons
 
 ### Option 3: MCP Server (for AI IDEs)
 
-Hosted MCP server for Claude Desktop, Cursor, Windsurf, and any MCP client.
+Hosted MCP server for Claude Desktop, Grok Build (formerly Cursor), Windsurf, and any MCP client.
 
 Add to `claude_desktop_config.json` or equivalent:
 
