@@ -46,7 +46,7 @@ Either feed can emit any of these:
 
 | Event | Where | Payload shape |
 |---|---|---|
-| `token_price` | prices feed | `{address, chain, price, timestamp, timestamp_price, token_price}` |
+| `token_price` | prices feed | `{address, chain, price, timestamp, block_timestamp, token_price}` (`token_price` is deprecated) |
 | `pool_reserves` | reserves feed | `{chain, pool_id, block, previous_block, tokens[], total_reserve_usd, total_delta_usd, timestamp, block_timestamp}` |
 | `token_reserves` | reserves feed | `{chain, token_id, reserve, delta, block, price_usd, reserve_usd, delta_usd, updated_at, timestamp}` |
 | `pool` / `token` | transactions feed | one swap. Event name matches the `method` you subscribed with |
@@ -228,7 +228,7 @@ Full write-up: https://docs.dexpaprika.com/streaming/ohlcv-streaming
 Token price event:
 ```
 event: token_price
-data: {"address":"0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2","chain":"ethereum","price":"2145.78","timestamp":1779110450,"timestamp_price":1779110449,"token_price":1779110449}
+data: {"address":"0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2","chain":"ethereum","price":"1484.0702004065874","timestamp":1797892167,"block_timestamp":1797892163,"token_price":1797892167}
 ```
 
 Pool reserves event (block 25,445,005 on a Uniswap V3 USDC/WETH pool, `request_id=12345`):
@@ -364,7 +364,7 @@ one-shot `warning` event and no longer serves data. `/reserves/stream` returns 4
 `/sse/reserves`.
 
 `/stream` used the event name `t_p` and compact keys `{a, c, p, t, t_p}`, and `/sse/prices` still accepts
-`method=t_p` for that shape. The current one is the event name `token_price` and `{address, chain, price, timestamp, timestamp_price,
+`method=t_p` for that shape. The current one is the event name `token_price` and `{address, chain, price, timestamp, block_timestamp,
 token_price}`. Migrating a caller means changing the URL, the `method` value, the event name AND the field reads.
 
 ---

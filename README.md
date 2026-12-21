@@ -11,7 +11,9 @@ Ready-to-use skills that give AI agents instant access to crypto market data. In
 
 ## Installation
 
-```npx skills add github.com/coinpaprika/skills/```
+```bash
+npx skills add coinpaprika/skills
+```
 
 <img width="715" height="379" alt="image" src="https://github.com/user-attachments/assets/7dd9557d-140a-44f3-8d18-5e65b326dda8" />
 
@@ -24,7 +26,9 @@ Skills do not auto-update. The copy installed into your agent is a snapshot of t
 
 Each `SKILL.md` carries a `version:` field in its frontmatter and a freshness check right under the title: a one-line `curl` that fetches the header of the latest copy from this repo so the agent can compare versions before relying on the skill. If the versions differ, re-run the install command to refresh your local copy:
 
-```npx skills add github.com/coinpaprika/skills/```
+```bash
+npx skills add coinpaprika/skills
+```
 
 ## What's inside each skill
 
