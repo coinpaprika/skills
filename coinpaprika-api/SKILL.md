@@ -1,12 +1,12 @@
 ---
 name: coinpaprika-api
 description: Access the CoinPaprika API to query cryptocurrency market data including coin prices, tickers, exchanges, historical OHLCV data, and global market statistics. Use this skill when making HTTP requests to api.coinpaprika.com or api-pro.coinpaprika.com for crypto market information.
-version: 1.1.3
+version: 1.1.4
 ---
 
 # CoinPaprika API Skill
 
-> **Freshness check (run once per session, before relying on this skill):** this file is `version: 1.1.3`, verified against the live API on 2026-10-28. Fetch the latest copy's header:
+> **Freshness check (run once per session, before relying on this skill):** this file is `version: 1.1.4`, verified against the live API on 2026-10-28. Fetch the latest copy's header:
 >
 > ```bash
 > curl -s -r 0-400 https://raw.githubusercontent.com/coinpaprika/skills/main/coinpaprika-api/SKILL.md
@@ -103,9 +103,9 @@ Add to `claude_desktop_config.json` or equivalent:
 }
 ```
 
-The hosted server needs no API key. It exposes 27 tools for querying coins, tickers, exchanges, OHLCV, contracts, tags, and search, all on the free plan. Verify the count with a live `tools/list`.
+The hosted server lists 30 tools and 26 of them need no API key: coins, tickers, exchanges, OHLCV, contracts, tags, search and price conversion on the free plan.
 
-Four paid tools are not on the hosted server: `getCoinOHLCVHistorical`, `getChangelogIDs` and `keyInfo` (Starter and up) and `getMappings` (Business and up). A call to one by name returns `CP402_PAID_ENDPOINT`. They run in the open-source server, `npx @coinpaprika/mcp`, with `COINPAPRIKA_API_KEY` set to your key.
+The other four run on your own key: `getCoinOHLCVHistorical`, `getChangelogIDs` and `keyInfo` (Starter and up) and `getMappings` (Business and up). Put the key in the `Authorization` header of the server entry, on its own. Without a key they return `CP402_PAID_ENDPOINT` with the setup steps. They also run in the open-source server, `npx @coinpaprika/mcp`, with `COINPAPRIKA_API_KEY` set.
 
 ### Option 4: SDKs
 
