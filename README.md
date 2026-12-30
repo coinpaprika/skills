@@ -29,6 +29,8 @@ codex plugin marketplace add coinpaprika/skills
 codex plugin add coinpaprika-skills@coinpaprika
 ```
 
+Update Codex first. On an old version, such as 0.133, the MCP servers work but the skills don't load.
+
 ## Updating
 
 Skills do not auto-update. The copy installed into your agent is a snapshot of this repo at install time, and the APIs it documents keep evolving (endpoints get removed and return HTTP 410, response shapes change).

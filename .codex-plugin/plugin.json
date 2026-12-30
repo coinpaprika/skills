@@ -11,7 +11,7 @@
   "repository": "https://github.com/coinpaprika/skills",
   "license": "MIT",
   "keywords": ["crypto", "defi", "dex", "market-data", "prices", "ohlcv", "mcp"],
-  "skills": ["./coinpaprika-api", "./dexpaprika-api"],
+  "skills": "./.",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "CoinPaprika Skills",
