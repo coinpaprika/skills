@@ -80,7 +80,7 @@ Both APIs have a free tier that works without authentication:
 
 ## Other integration options
 
-These skills are for Claude Code agents. For other AI tools:
+The skills work in Claude Code, Codex and other agents that read `SKILL.md`. For everything else:
 
 | Integration | DexPaprika | CoinPaprika |
 |-------------|-----------|-------------|
