@@ -20,6 +20,17 @@ npx skills add coinpaprika/skills
 
 After installing, just ask your agent to query crypto data. It knows the APIs, CLI tools, endpoints, and response formats automatically.
 
+### Codex plugin
+
+In Codex you can install both skills together with the hosted CoinPaprika and DexPaprika MCP servers:
+
+```bash
+codex plugin marketplace add coinpaprika/skills
+codex plugin add coinpaprika-skills@coinpaprika
+```
+
+Update Codex first. On an old version, such as 0.133, the MCP servers work but the skills don't load.
+
 ## Updating
 
 Skills do not auto-update. The copy installed into your agent is a snapshot of this repo at install time, and the APIs it documents keep evolving (endpoints get removed and return HTTP 410, response shapes change).
@@ -69,7 +80,7 @@ Both APIs have a free tier that works without authentication:
 
 ## Other integration options
 
-These skills are for Claude Code agents. For other AI tools:
+The skills work in Claude Code, Codex and other agents that read `SKILL.md`. For everything else:
 
 | Integration | DexPaprika | CoinPaprika |
 |-------------|-----------|-------------|
@@ -92,6 +103,10 @@ These skills are for Claude Code agents. For other AI tools:
 - [CoinPaprika API Pricing](https://coinpaprika.com/api/pricing)
 
 If this project saves you time, a star on GitHub helps other developers find it.
+
+## Security
+
+Found a vulnerability? See [SECURITY.md](./SECURITY.md).
 
 ## License
 
