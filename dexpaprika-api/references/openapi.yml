@@ -1469,55 +1469,6 @@ paths:
           $ref: "#/components/responses/QuotaExceeded"
         "429":
           $ref: "#/components/responses/RateLimited"
-  /networks/{network}/pools/filter:
-    get:
-      operationId: filterNetworkPools
-      tags:
-        - Pools
-      summary: Advanced pool filtering.
-      deprecated: true
-      description: Removed. Use `/networks/{network}/pools/search` instead.
-      parameters:
-        - $ref: "#/components/parameters/networkParam"
-      responses:
-        "410":
-          description: Removed. Use `/networks/{network}/pools/search` instead.
-        "402":
-          $ref: "#/components/responses/QuotaExceeded"
-        "429":
-          $ref: "#/components/responses/RateLimited"
-  "/networks/{network}/pools":
-    get:
-      operationId: getNetworkPools
-      tags:
-        - Pools
-      summary: Get top pools on a network.
-      deprecated: true
-      description: Removed. Use `/networks/{network}/pools/search` instead.
-      parameters:
-        - $ref: "#/components/parameters/networkParam"
-      responses:
-        "410":
-          description: Removed. Use `/networks/{network}/pools/search` instead.
-        "402":
-          $ref: "#/components/responses/QuotaExceeded"
-        "429":
-          $ref: "#/components/responses/RateLimited"
-  /pools:
-    get:
-      operationId: getTopPools
-      tags:
-        - Pools
-      summary: Get top pools.
-      deprecated: true
-      description: Removed. Use `/pools/search` instead.
-      responses:
-        "410":
-          description: Removed. Use `/pools/search` instead.
-        "402":
-          $ref: "#/components/responses/QuotaExceeded"
-        "429":
-          $ref: "#/components/responses/RateLimited"
   "/networks/{network}/tokens/{token_address}":
     get:
       operationId: getTokenDetails
@@ -1731,24 +1682,6 @@ paths:
           $ref: "#/components/responses/NotFound"
         "403":
           $ref: "#/components/responses/PaidPlanRequired"
-        "402":
-          $ref: "#/components/responses/QuotaExceeded"
-        "429":
-          $ref: "#/components/responses/RateLimited"
-  "/networks/{network}/tokens/{token_address}/pools":
-    get:
-      operationId: getTokenPools
-      tags:
-        - Tokens
-      summary: Get top X pools for a token.
-      deprecated: true
-      description: Removed. Use `/networks/{network}/pools/search` with the `token_address` filter instead.
-      parameters:
-        - $ref: "#/components/parameters/networkParam"
-        - $ref: "#/components/parameters/tokenAddressParam"
-      responses:
-        "410":
-          description: Removed. Use `/networks/{network}/pools/search` with the `token_address` filter instead.
         "402":
           $ref: "#/components/responses/QuotaExceeded"
         "429":
@@ -2000,40 +1933,6 @@ paths:
                   price_usd: 1.0002529851244053
         "400":
           $ref: "#/components/responses/BadRequest"
-        "402":
-          $ref: "#/components/responses/QuotaExceeded"
-        "429":
-          $ref: "#/components/responses/RateLimited"
-  /networks/{network}/tokens/filter:
-    get:
-      operationId: filterNetworkTokens
-      tags:
-        - Tokens
-      summary: Advanced token filtering.
-      deprecated: true
-      description: Removed. Use `/networks/{network}/tokens/search` instead.
-      parameters:
-        - $ref: "#/components/parameters/networkParam"
-      responses:
-        "410":
-          description: Removed. Use `/networks/{network}/tokens/search` instead.
-        "402":
-          $ref: "#/components/responses/QuotaExceeded"
-        "429":
-          $ref: "#/components/responses/RateLimited"
-  /networks/{network}/tokens/top:
-    get:
-      operationId: getTopTokens
-      tags:
-        - Tokens
-      summary: Get top tokens on a network.
-      deprecated: true
-      description: Removed. Use `/networks/{network}/tokens/search` instead.
-      parameters:
-        - $ref: "#/components/parameters/networkParam"
-      responses:
-        "410":
-          description: Removed. Use `/networks/{network}/tokens/search` instead.
         "402":
           $ref: "#/components/responses/QuotaExceeded"
         "429":

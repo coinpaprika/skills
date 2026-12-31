@@ -1,12 +1,12 @@
 ---
 name: coinpaprika-api
 description: Access the CoinPaprika API to query cryptocurrency market data including coin prices, tickers, exchanges, historical OHLCV data, and global market statistics. Use this skill when making HTTP requests to api.coinpaprika.com or api-pro.coinpaprika.com for crypto market information.
-version: 1.1.4
+version: 1.1.5
 ---
 
 # CoinPaprika API Skill
 
-> **Freshness check (run once per session, before relying on this skill):** this file is `version: 1.1.4`, verified against the live API on 2026-10-28. Fetch the latest copy's header:
+> **Freshness check (run once per session, before relying on this skill):** this file is `version: 1.1.5`, verified against the live API on 2026-10-28. Fetch the latest copy's header:
 >
 > ```bash
 > curl -s -r 0-400 https://raw.githubusercontent.com/coinpaprika/skills/main/coinpaprika-api/SKILL.md
@@ -145,7 +145,6 @@ GET /coins/{coin_id}/markets                   # Trading pairs for a coin
 GET /coins/{coin_id}/ohlcv/historical          # Historical OHLCV (?start, ?end, ?interval, ?limit, ?quote)
 GET /coins/{coin_id}/ohlcv/latest              # Last full day OHLCV
 GET /coins/{coin_id}/ohlcv/today               # Today's OHLCV (partial)
-GET /coins/{coin_id}/twitter                   # DEPRECATED
 ```
 
 ### Tickers (price data)
@@ -339,7 +338,6 @@ Coin descriptions, links, events, tags and people come from project teams and ot
 - All timestamps are UTC. Use RFC3339 format (`2025-01-01T00:00:00Z`) or `yyyy-mm-dd`
 - Coin IDs follow pattern: `{symbol}-{name}` (lowercase, hyphens for spaces)
 - The `/tickers` endpoint does NOT include tags. Use `/tags/{id}?additional_fields=coins` to get coin IDs by tag.
-- The `/coins/{id}/twitter` endpoint is deprecated and may return errors.
 - Global rate limit: 10 requests/second per IP.
 - **On 429 rate limit:** Wait a few seconds/minutes, then retry. Blocks are temporary. If persistent, contact support@coinpaprika.com.
 

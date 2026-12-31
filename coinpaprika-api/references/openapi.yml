@@ -461,63 +461,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/tooManyRequestsError'
-  /coins/{coin_id}/twitter:
-    get:
-      summary: Get Twitter timeline tweets for a coin (DEPRECATED)
-      x-mint:
-        metadata:
-          description: "Deprecated and due for removal. Tweets from a coin's Twitter timeline."
-      operationId: getCoinTwitter
-      description: |
-        **THIS ENDPOINT HAS BEEN DEPRECATED AND WILL BE REMOVED.**
-        Please refer to our API documentation for alternatives.
-
-        ---
-        *Original Description (for historical reference):*
-        Returns the last 50 timeline tweets from the official Twitter profile for a given coin.
-
-        **Available on the following API plans:**
-        - Free
-        - Starter
-        - Pro
-        - Business
-        - Ultimate
-        - Enterprise
-
-        **Update interval:** Every 5 minutes.
-      deprecated: true
-      parameters:
-        - $ref: '#/components/parameters/coin_id'
-      tags:
-        - Coins
-      security: []
-      x-codeSamples:
-        - lang: cURL
-          label: Free plan
-          source: |
-            curl --request GET \
-            --url 'https://api.coinpaprika.com/v1/coins/btc-bitcoin/twitter'
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/twitter'
-        '404':
-          description: not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/idNotFoundError'
-        '429':
-          description: too many requests
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/tooManyRequestsError'
   /coins/{coin_id}/events:
     get:
       summary: Get coin events by coin ID
@@ -1950,56 +1893,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/tooManyRequestsError'
-  /ticker:
-    get:
-      tags:
-        - Tickers
-      security: []
-      summary: Get ticker information for all coins (DEPRECATED)
-      x-mint:
-        metadata:
-          description: "Deprecated and due for removal. Use the tickers endpoints instead."
-      operationId: getTickers
-      description: |
-        **THIS ENDPOINT HAS BEEN DEPRECATED AND WILL BE REMOVED.**
-        Please use the new `/tickers` endpoint instead.
-      deprecated: true
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/tick_deprecated'
-        '429':
-          description: too many requests
-  /ticker/{coin_id}:
-    get:
-      tags:
-        - Tickers
-      security: []
-      summary: Get ticker by ID (DEPRECATED)
-      x-mint:
-        metadata:
-          description: "Deprecated and due for removal. Use the tickers endpoints instead."
-      operationId: getTickerById
-      description: |
-        **THIS ENDPOINT HAS BEEN DEPRECATED AND WILL BE REMOVED.**
-        Please use the new `/tickers/{coin-id}` endpoint instead.
-      deprecated: true
-      parameters:
-        - $ref: '#/components/parameters/coin_id'
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/tick_deprecated'
-        '429':
-          description: too many requests
 components:
   securitySchemes:
     APIKeyAuth:
@@ -2458,48 +2351,6 @@ components:
           type: string
           description: Date of the last update of the mappings. RFC3999 (ISO-8601) format
           example: '2024-12-12T13:13:28Z'
-    twitter:
-      type: object
-      properties:
-        date:
-          type: string
-          description: Publish date of the tweet. RFC3999 (ISO-8601) format
-          example: '2018-10-03T11:48:19Z'
-        user_name:
-          type: string
-          description: Twitter profile user name
-          example: bitcoincoreorg
-        user_image_link:
-          type: string
-          description: Twitter profile user image URL
-        status:
-          type: string
-          description: Tweet content
-          example: Bitcoin Core 0.17.0 Released https://t.co/ciwCREngon
-        is_retweet:
-          type: boolean
-          description: Flag indicating whether it is a retweet of someone else's tweet
-          example: false
-        retweet_count:
-          type: integer
-          description: Number of retweets of this tweet
-        like_count:
-          type: integer
-          description: Number of likes of this tweet
-        status_link:
-          type: string
-          description: Tweet URL
-        status_id:
-          type: string
-          description: Tweet ID
-        media_link:
-          type: string
-          description: 'Link to this tweet media: image, video, etc.'
-          nullable: true
-        youtube_link:
-          type: string
-          description: Link to Youtube video shared in this tweet
-          nullable: true
     event:
       type: object
       properties:
@@ -3250,55 +3101,6 @@ components:
         price:
           type: number
           example: 386621.99158499995
-    tick_deprecated:
-      type: object
-      description: Tick response. Missing values are returned as empty string
-      properties:
-        id:
-          type: string
-          example: btc-bitcoin
-        name:
-          type: string
-          example: Bitcoin
-        symbol:
-          type: string
-          example: BTC
-        rank:
-          type: string
-          example: '1'
-        price_usd:
-          type: string
-          example: '9259.01'
-        price_btc:
-          type: string
-          example: '1'
-        volume_24h_usd:
-          type: string
-          example: '8102619999'
-        market_cap_usd:
-          type: string
-          example: '157468557128'
-        circulating_supply:
-          type: string
-          example: '17007062'
-        total_supply:
-          type: string
-          example: '17007062'
-        max_supply:
-          type: string
-          example: '21000000'
-        percent_change_1h:
-          type: string
-          example: '-0.26'
-        percent_change_24h:
-          type: string
-          example: '0.22'
-        percent_change_7d:
-          type: string
-          example: '4.1'
-        last_updated:
-          type: string
-          example: '1525088839'
   parameters:
     coin_id:
       name: coin_id
